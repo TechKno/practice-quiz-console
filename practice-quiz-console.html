@@ -173,8 +173,9 @@
         <p>Pick a CSV file of questions. The set is remembered on this device, so next time it loads automatically.</p>
         <div class="fmt">
           Required columns: <b>module, question, a, b, c, d, correct</b><br>
-          Optional columns: <b>id, module_name, explanation, e, f</b><br>
-          The <b>correct</b> value is a letter A&ndash;F, or two letters such as <b>BD</b> for choose-two questions.
+          Optional columns: <b>id, module_name, e, f, explanation</b><br>
+          The <b>correct</b> value is a letter A&ndash;F, or two letters such as <b>BD</b> for choose-two questions.<br>
+          Column order doesn't matter &mdash; columns are matched by the header row.
         </div>
         <label class="filebtn" for="csv-file">Choose CSV file</label>
         <input type="file" id="csv-file" accept=".csv,text/csv">
@@ -372,10 +373,10 @@
 
   function downloadTemplate(){
     const rows=[
-      ['id','module','module_name','question','a','b','c','d','correct','explanation','e','f'],
-      ['1','1','Fundamentals','What is 2 + 2?','3','4','5','6','B','Two plus two is four.','',''],
-      ['2','1','Fundamentals','Which colour is a clear daytime sky?','Green','Red','Blue','Yellow','C','A clear sky appears blue.','',''],
-      ['3','1','Fundamentals','Which TWO of these are even numbers? (Choose 2)','2','3','4','5','AC','Two and four are even.','','']
+      ['id','module','module_name','question','a','b','c','d','e','f','correct','explanation'],
+      ['1','1','Fundamentals','What is 2 + 2?','3','4','5','6','','','B','Two plus two is four.'],
+      ['2','1','Fundamentals','Which colour is a clear daytime sky?','Green','Red','Blue','Yellow','','','C','A clear sky appears blue.'],
+      ['3','1','Fundamentals','Which TWO of these are even numbers? (Choose 2)','2','3','4','5','7','9','AC','Two and four are even; the rest are odd.']
     ];
     const csv=rows.map(r=>r.map(c=>/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(',')).join('\n');
     const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a');
